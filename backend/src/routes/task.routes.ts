@@ -1,0 +1,36 @@
+import { Router } from 'express';
+import {
+  getTasks,
+  getTask,
+  createTask,
+  updateTask,
+  updateTaskStatus,
+  deleteTask,
+} from '../controllers/task.controller';
+import { authenticate } from '../middleware/auth.middleware';
+import { validate } from '../middleware/validate.middleware';
+import {
+  createTaskSchema,
+  updateTaskSchema,
+  updateTaskStatusSchema,
+} from '../validators/task.validator';
+
+const router = Router();
+
+/**
+ * @swagger
+ * tags:
+ *   name: Tasks
+ *   description: Task management (Kanban board)
+ */
+
+router.use(authenticate);
+
+router.get('/', getTasks);
+router.post('/', validate(createTaskSchema), createTask);
+router.get('/:id', getTask);
+router.put('/:id', validate(updateTaskSchema), updateTask);
+router.patch('/:id/status', validate(updateTaskStatusSchema), updateTaskStatus);
+router.delete('/:id', deleteTask);
+
+export default router;
